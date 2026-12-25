@@ -1,0 +1,44 @@
+{
+  "sourceHashes": {
+    "rollout_curves/cp26_ttt_discover.json": "a773355365bbe400b4406c79754d6cb3712f817b37c777c5f642a27711468e2d",
+    "rollout_curves/cp26_ug_ttt.json": "d8b2c676cedfc6d1e5431ee4cb8910d39069dca0b47751c31d97b2bd9f07cf59",
+    "rollout_curves/cp26_past_progress_ema.json": "0d80a197d9da35c45551e59ead96554f21d8afb4c5897e04466b3c6aa3247282",
+    "rollout_curves/ac1_ttt_discover.json": "1579eef679138e5b9447182c95473adacca62d20993b9b5b0e354a6f9b0bf0fc",
+    "rollout_curves/ac1_ug_ttt.json": "95474044df3bcca92aaf1cf04ecd02b9e8d12057f6a05873ddbb229f60b55a13",
+    "rollout_curves/ac1_past_progress_ema.json": "9f12f108a1433beb96452c31e94ad8198f7e4a4662ee4b28c08970fabc204dd3",
+    "rollout_curves/erdos_ttt_discover.json": "2d141427416aa08535d859bfde13139ca039ae2b212eed07d82a5db4d65d4120",
+    "rollout_curves/erdos_ug_ttt.json": "05fd584d6561e39904668761b46871c34daac82b3d808fad281c8fea795fb964",
+    "rollout_curves/erdos_past_progress_ema.json": "58409e50a2504824b07b66b45aa1e0dc0e550a537d76d654c84ee1555799d8e9",
+    "data/cp26/index.json": "14054f895b89b5e88c3d1aa5996b3adba679d067b080e9a36681f8f59da5f5e6",
+    "data/cp26/epochs/epoch008.json": "36346a9bab20f074eae6744d9cd44b22a2f37a44453f0b178de249c4855681ce",
+    "data/cp26/epochs/epoch009.json": "d26f324ed560a0bc885af394fc1287ec14960501c9176cc671c97d8d07d65c04",
+    "data/ac1/index.json": "9c1c867609971a75b2e2754fd51c5fac3111297cd56e7e92dba4163bc2725a27",
+    "data/ac1/epochs/epoch022.json": "f74f39fa66bab5196d59c07a4bd4f0287b86ea06cfd17bcbd108cf71f1b7b2d1",
+    "data/ac1/epochs/epoch048.json": "dde2dd9ae760dfcc5748015de0c11dfc29eabd4dc01107564b76bec9682a15db",
+    "data/erdos/index.json": "e8d439a2c75a70667e92d57d30e8026c6b2fade829c4583cf81fd431fc077664",
+    "data/erdos/epochs/epoch045.json": "c52ce0bbb506e657b6ae2edf4412e50bc95811fa02d2ee8ff165f36c7f326bd0",
+    "prototype/assets/geometry.json": "a2d09e353d331781e6317170da91bc9b42356a8251a866c5a89be911eaf385ef",
+    "seed_replication_visualization_20260918/data.json": "bc504835fd3fddbdfa0db2678f7d30ca668086e8dadee99c56d935796b84ea52"
+  },
+  "geometry": {
+    "kind": "local reconstruction, not recorded run geometry",
+    "sourceSolutionId": "b3b94c0595654350acaf1a67618b3d36",
+    "programSha256": "eea92ad6ea4679942b72f4bad6946be54f13e05a2a8ba5f89d0ca81457a9f035",
+    "originalVerifierScore": 2.6359773947542173,
+    "reconstructedScore": 2.5590312662045718,
+    "checks": {
+      "wallMargin": 1.4988010832439613e-15,
+      "pairMargin": 2.9559688030644793e-15,
+      "tolerance": 1e-06
+    },
+    "environment": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3"
+    },
+    "elapsedSeconds": 4.902
+  },
+  "scope": "Three main trajectories per method, five selected programs and paired sampling-seed comparisons. Source identifiers label the experiments, not downloadable paths.",
+  "curveMetric": "search/oriented_cumulative_frontier",
+  "epochAxis": "Recorded epoch indices E0-E49",
+  "geometryBoundary": "Local task example, not an experimental reconstruction of the recorded score."
+}

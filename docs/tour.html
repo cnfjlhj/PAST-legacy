@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAST in two minutes · ICLR 2027</title><link rel="icon" href="data:,"><link rel="stylesheet" href="assets/tour.css"><script defer src="assets/tour.js"></script></head>
+<body><main><nav><a href="index.html">← PAST</a><span>ICLR 2027</span><a href="index.html#results">Results →</a></nav>
+<header class="intro"><h1>Go back to an earlier model.<br>Keep the discoveries.</h1>
+<p class="prose">Suppose you gave yesterday’s model a solution you found this morning. What might it try next? PAST lets that earlier model keep learning from what you know today.</p></header>
+<div class="video-shell" id="video-overview">
+          <div class="video-head">
+            <div class="video-title-wrap">
+              <span class="badge badge-teal">Narrated overview · 1:58</span>
+              <h2>Where should learning continue?</h2>
+            </div>
+            <div class="chapter-pills" id="video-chapters" aria-label="Jump to video chapter">
+              <button type="button" class="chapter-pill active" data-seek="0">0:00 Intro</button>
+              <button type="button" class="chapter-pill" data-seek="28.94">0:29 Fig. 1 Probe</button>
+              <button type="button" class="chapter-pill" data-seek="44.66">0:45 Dual Archives</button>
+              <button type="button" class="chapter-pill" data-seek="64.92">1:05 AC1 E22</button>
+              <button type="button" class="chapter-pill" data-seek="84.67">1:25 Evidence</button>
+            </div>
+          </div>
+          <div class="video-frame">
+            <video id="overview-video" controls preload="metadata" playsinline poster="assets/past-overview-poster.webp">
+              <source src="assets/past-overview.mp4" type="video/mp4"></source>
+              <track kind="captions" srclang="en" label="English" src="assets/past-overview.vtt"></track>
+              Your browser does not support HTML5 video playback.
+            </video>
+          </div>
+          <div class="video-foot">
+            <span>English narration and captions. The main comparison fixes the number of updates, not the number of candidates.</span>
+            <span style="font-family:var(--font-mono);font-size:12.5px;">Select a chapter to seek.</span>
+          </div>
+        </div>
+<section class="prose"><h2>Two ways to take the next step</h2><p>Pause at the third phase. On the left, the latest model keeps training. On the right, an earlier model sees the same new solutions. The landscape is a schematic, not a measured trajectory or a guarantee of improvement.</p></section>
+<div class="stage-shell" id="coevolution-stage">
+          <div class="stage-header">
+            <div class="stage-phases" id="stage-phases" role="group" aria-label="Co-evolution phases">
+              <button type="button" class="phase-btn active" data-phase="0">
+                <span class="p-num">PHASE 01</span>
+                <span class="p-lbl">Explore &amp; Specialize</span>
+              </button>
+              <button type="button" class="phase-btn" data-phase="1">
+                <span class="p-num">PHASE 02</span>
+                <span class="p-lbl">Dual Archives Grow</span>
+              </button>
+              <button type="button" class="phase-btn" data-phase="2">
+                <span class="p-num">PHASE 03</span>
+                <span class="p-lbl">Recontextualize Earlier Policy</span>
+              </button>
+              <button type="button" class="phase-btn" data-phase="3">
+                <span class="p-num">PHASE 04</span>
+                <span class="p-lbl">Cross the Valley &amp; Branch</span>
+              </button>
+            </div>
+            <div class="stage-controls">
+              <button type="button" class="ctrl-btn" id="sim-toggle">❚❚ Pause</button>
+              <button type="button" class="ctrl-btn" id="sim-replay">↻ Replay</button>
+            </div>
+          </div>
+
+          <div class="stage-legend">
+            <span class="stage-legend-item"><span class="leg-cloud"></span>Policy proposal distribution</span>
+            <span class="stage-legend-item"><span class="leg-dots"><i style="background:#0f766e"></i><i style="background:#c2410c"></i><i style="background:#2563eb"></i></span>Sampled candidates</span>
+            <span class="stage-legend-item"><span class="leg-arc"></span>Archive → Policy recontextualization</span>
+            <span class="stage-legend-item"><span class="leg-star">★</span>Global breakthrough frontier</span>
+          </div>
+
+          <div class="canvas-panels">
+            <div class="canvas-col">
+              <div class="canvas-col-head">
+                <div>
+                  <span class="tag">Standard Test-Time Training</span>
+                  <h2>Current-only</h2>
+                </div>
+                <span class="eq-pill">π<sub>t</sub> × A<sub>t</sub> → π<sub>t+1</sub></span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="canvas-current" aria-label="Illustration of a single training path"></canvas>
+              </div>
+              <p class="canvas-caption">Current-only updates the latest policy. In this illustration, the search keeps refining the same neighborhood.</p></div>
+
+            <div class="canvas-col past-col">
+              <div class="canvas-col-head">
+                <div>
+                  <span class="tag">Coupled Policy &amp; Solution Archives</span>
+                  <h2>PAST</h2>
+                </div>
+                <span class="eq-pill">π<sub>k ≤ t</sub> × A<sub>t</sub> → π<sub>new</sub></span>
+              </div>
+              <div class="canvas-box">
+                <canvas id="canvas-past" aria-label="Animated simulation of PAST re-pairing an earlier policy with the updated Solution Archive to shift its proposal distribution across the valley"></canvas>
+              </div>
+              <p class="canvas-caption">PAST can pair an earlier policy with newer solutions. A fresh batch lets that policy learn in a different neighborhood.</p></div>
+          </div>
+
+          <div class="stage-narration" id="stage-narration">
+            <span><strong>Phase 01 — Explore &amp; Specialize:</strong> Both methods start from the same broad base policy π<sub>0</sub> and climb toward the nearest local peak while recording verified solutions.</span>
+            <span style="font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);">Conceptual landscape illustration</span>
+          </div>
+        </div>
+<section class="prose"><h2>What changed in a real run?</h2><p>In the AC1 experiment, PAST returned to the initial model after 21 updates. The archive already contained 588 solutions. The new branch compared six ways to initialize a search before refining one of them. In round 22, the archive’s upper bound fell from 1.5118 to 1.5082. The video follows the solution archive; the separate rollout log gives a different value before that step.</p>
+<p><a href="index.html#branch">Inspect the AC1 branch</a> or <a href="index.html#opportunity">compare six models on eight circle layouts</a>.</p></section>
+<div class="outro"><span>PAST · Policy-Archive Search at Test Time</span><a href="index.html#results">Compare both budgets →</a></div>
+</main></body></html>

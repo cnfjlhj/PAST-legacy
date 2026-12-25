@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:01.100 --> 00:00:03.189
+Discovery is not a one-way street.
+
+2
+00:00:04.989 --> 00:00:13.351
+At test time, a language model keeps learning on one hard problem: it writes programs, a verifier scores them, and the model is updated.
+
+3
+00:00:13.671 --> 00:00:19.204
+Every update leaves two histories behind: the solutions it found, and the policies that found them.
+
+4
+00:00:20.404 --> 00:00:25.432
+Standard test-time training keeps the solutions, but always continues from the latest policy.
+
+5
+00:00:25.752 --> 00:00:28.040
+Earlier policies are simply overwritten.
+
+6
+00:00:29.340 --> 00:00:30.506
+Are they really useless?
+
+7
+00:00:30.826 --> 00:00:38.262
+We froze six policies saved along one circle-packing run, and asked each to improve the same solutions from the final archive.
+
+8
+00:00:38.582 --> 00:00:43.660
+For most of those solutions, the best improver was an earlier policy, not the latest one.
+
+9
+00:00:45.060 --> 00:00:46.452
+So PAST keeps both.
+
+10
+00:00:46.772 --> 00:00:53.660
+Beside the solution archive, it keeps a policy archive of trainable states: adapters, with their optimizer states.
+
+11
+00:00:53.980 --> 00:01:03.920
+Each round, it generates and verifies, selects where learning should continue, restores that state under the latest solutions, and branches, keeping the parent for later.
+
+12
+00:01:05.320 --> 00:01:13.787
+On an autocorrelation problem, after 21 updates, PAST reopened its very first policy under 588 accumulated solutions.
+
+13
+00:01:14.107 --> 00:01:23.669
+The new branch rewrote its search into a six-family global initializer, lowering the best bound from 1.5118 to 1.5082.
+
+14
+00:01:25.069 --> 00:01:34.475
+Across circle packing, autocorrelation, and Erdős minimum overlap, PAST outperforms both Current-only training and a 5-LoRA ensemble.
+
+15
+00:01:34.795 --> 00:01:42.578
+Under matched schedules, two controls, sampling from frozen old policies or sampling more from the latest one, both fall behind.
+
+16
+00:01:42.898 --> 00:01:46.707
+That points to the real lever: continuing to train from reopened states.
+
+17
+00:01:48.207 --> 00:01:50.432
+Keep the solutions. Keep the learners.
+
+18
+00:01:50.752 --> 00:01:52.735
+And search over where learning continues.
+
+19
+00:01:53.055 --> 00:01:55.789
+PAST: Policy-Archive Search at Test Time.
