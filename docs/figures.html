@@ -1,60 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paper figures · PAST</title>
-<link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}body{max-width:1330px;margin:auto;padding:0 4vw 50px;font:16px/1.55 Inter,Arial,sans-serif;color:#202728}a{color:#155b50;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}header,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #dce2e1;padding:20px 0;margin-bottom:38px}header span,small{font:12px/1.4 monospace;color:#51736b;text-transform:uppercase;letter-spacing:.07em}main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4vw}nav{display:grid;align-content:start;gap:4px}nav a{padding:11px 12px;border-radius:6px;font-size:14px;color:#455850}nav a[aria-current]{background:#155b50;color:white}nav b{font:12px monospace;margin-right:10px;opacity:.8}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-.035em;line-height:1.12;margin:10px 0 16px}p{color:#50605c;max-width:74ch}figure{margin:26px 0}img{display:block;width:100%;max-height:60vh;object-fit:contain;object-position:left center}button{font:inherit;background:white;border:1px solid #dce2e1;padding:6px 14px;cursor:pointer;color:#155b50;border-radius:6px}button:hover{background:#f3f8f6}.tools{border-top:1px solid #dce2e1;padding-top:16px;font-size:14px}.tools div{display:flex;gap:10px}
-@media(max-width:800px){main{display:flex;flex-direction:column}header{margin-bottom:15px}nav{display:flex;overflow:auto;white-space:nowrap;padding-bottom:5px}nav a{padding:8px 12px;font-size:13px}header span{font-size:10px}img{max-height:none}figure{margin:18px 0}button{padding:6px 10px}}
-</style>
-</head>
-<body>
-<header><a href="index.html#resources">← PAST</a><span>Paper figures · ICLR 2027</span><a href="index.html#citation">Cite</a></header>
-<main>
-<nav aria-label="Paper figures"></nav>
-<article>
-  <div aria-live="polite"><small></small><h1></h1><p></p></div>
-  <figure><a id="zoom" target="_blank" rel="noopener" title="Open image at full size"><img alt=""></a></figure>
-  <div class="tools"><div><button id="prev">← Previous</button><button id="next">Next →</button></div><a id="save" download>Download figure ↓</a></div>
-</article>
-</main>
+<html lang="en"><meta charset="utf-8"><title>PAST · Figures and results</title>
+<a href="./#results">Explore the PAST results</a>
 <script>
-const figures = [
- ['Policy rankings','Which checkpoint works best?','Six frozen policies face the same eight circle layouts. Stars mark the best observed policy per layout. The ranking under this common archive differs from the ranking at the time of training.'],
- ['Method','A second archive for trainable states','Current-only continues from the latest policy. PAST can restore a previous policy and its optimizer, sample with today’s solutions and train a new child. The illustration shows a possible branch, not a guarantee of improvement.'],
- ['50 updates','Best so far versus best in this batch','Top: the best verified solution retained so far. Bottom: the best proposal in each direct batch. A flat cumulative curve can hide substantial variation in proposal quality. Each line is a single run.'],
- ['Matched rollouts','What changes when we count every candidate?','Dashed segments extend the baselines beyond 50 updates. At matched rollout totals, CP26 ties at the displayed precision. ProgressEMA achieves tighter upper bounds on AC1 and Erdős. Equal rollout counts do not imply equal training compute.'],
- ['Paired seeds','Three aligned comparisons per task','Each dot is one paired difference at 50 updates. Diamonds show the three-pair mean, not an additional run. Positive values favor ProgressEMA. The horizontal scales differ by task.'],
- ['Archive context','Re-evaluating AC1 and Erdős policies','Top: AC1. Bottom: Erdős. Compare the local score at each checkpoint with its score under the same final archive. The heatmaps break down performance by the solution used as context.'],
- ['Reachability','What can each policy propose?','On CP26, validity and proposal quality need not move together. The right panel varies the rollout budget for each continuation and measures the advantage available to a hindsight policy choice.'],
- ['Parent oracle','Policy choice across rollout budgets','The oracle chooses a policy separately for each solution parent using observed outcomes. It measures an opportunity in hindsight, not the performance of the online selector.'],
- ['Search evolution','When did verified improvements appear?','Frontier changes and program families are aligned by update in three individual runs. The timing of an improvement does not by itself identify its cause.'],
- ['Policy trees','Nine training histories','Columns show the three tasks and rows show alternative parent selectors. Each edge joins a training parent to its child. These are individual trajectories, not averages across seeds.']
-];
-const nav=document.querySelector('nav');
-figures.forEach(([label],i)=>{
-  const link=document.createElement('a');link.href='#'+(i+1);
-  const number=document.createElement('b');number.textContent=String(i+1).padStart(2,'0');
-  link.append(number,label);nav.append(link);
-});
-let current;
-function show(){
-  const n=Number(location.hash.slice(1));current=Number.isInteger(n)&&n>=1&&n<=figures.length?n:1;
-  const [,title,note]=figures[current-1];
-  for (const link of nav.children) link.removeAttribute('aria-current');
-  const active=nav.children[current-1];active.setAttribute('aria-current','page');
-  nav.scrollLeft=active.offsetLeft-nav.offsetLeft;
-  document.querySelector('small').textContent=`Figure ${current} / ${figures.length}`;
-  document.querySelector('h1').textContent=title;document.querySelector('p').textContent=note;
-  const file=`assets/figures/${String(current).padStart(2,'0')}.webp`;
-  const img=document.querySelector('img');img.alt=title;img.src=file;
-  document.querySelector('#zoom').href=file;document.querySelector('#save').href=file;
-}
-function move(step){location.hash=(current-1+step+figures.length)%figures.length+1}
-document.querySelector('#prev').onclick=()=>move(-1);document.querySelector('#next').onclick=()=>move(1);
-addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
-addEventListener('hashchange',show);show();
-</script>
-</body></html>
+const sections = ['why-history','method','results','results','robustness','why-history','why-history','why-history','discoveries','discoveries'];
+location.replace('./#' + (sections[Number(location.hash.slice(1))-1] || 'results'));
+</script></html>
