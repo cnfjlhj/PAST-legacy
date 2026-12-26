@@ -8,7 +8,7 @@ Haijian Lu · Yuanhao Zeng · Kai Wu · Wei Wang (corresponding author) · Jing 
 
 PAST lets a search resume learning from an earlier model while keeping the solutions discovered since that model was saved. ProgressEMA chooses a training parent using both the best reward a policy has achieved and the improvement observed when a child is evaluated.
 
-This standalone package contains the Policy Archive and the ProgressEMA selector. It records checkpoint references, not model weights. It does not include the model trainer, generation runtime, task evaluators or the full experiment pipeline. The experiments build on [nanodiscover](https://github.com/cheongalc/nanodiscover) and [TTT-Discover](https://github.com/test-time-training/discover).
+This repository contains the Policy Archive, the ProgressEMA selector, and the discovery training pipeline: model generation and training, solution archives, task evaluators, and launchers for CP26, AC1, and Erdős. The experiments build on [nanodiscover](https://github.com/cheongalc/nanodiscover) and [TTT-Discover](https://github.com/test-time-training/discover). The Policy Archive stores checkpoint references; model weights and experiment checkpoints are not included.
 
 ## Try the selector
 
@@ -38,6 +38,57 @@ python -m pytest -q tests/test_policy_archive_ema_selector.py
 
 The tests cover delayed parent-to-child updates, selection with negative progress, persistence, and deterministic selection on retry.
 
+## Training and evaluation
+
+The [training loop](main.py) connects the [solution archive](core/archive.py), [generator](core/generator.py), [evaluator](core/evaluator.py), [trainer](core/trainer.py), and the existing [Policy Archive](core/policy_archive.py). Both PAST and Current-only are included. UG-TTT is an external comparison baseline; its implementation is not included.
+
+### CPU tests
+
+Use Python 3.12 for the training-code test suite. The standalone selector example above remains usable with Python 3.10. With [uv](https://docs.astral.sh/uv/) installed:
+
+```bash
+uv run --no-project --python 3.12 --with-requirements requirements-test.txt \
+  python -m pytest -q -m 'not runtime' tests/
+```
+
+These tests check archives, selectors, task verifiers, and orchestration without starting model training. Tests marked `runtime` require additional training-stack dependencies and compatible hardware.
+
+### CUDA smoke run
+
+Use a dedicated Linux environment with compatible NVIDIA drivers. Keep training and candidate evaluation in separate environments:
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -r requirements.txt
+uv venv --python 3.12 .venv-eval-cp26
+uv pip install --python .venv-eval-cp26/bin/python -r tasks/circle_packing/requirements.txt
+```
+
+Apply the [per-row LoRA dispatch patch](patches/README.md) to the dedicated, pinned Ray environment before generation. Candidate evaluation executes model-generated Python: use isolated, disposable workers without credentials, private data, or access to shared services. A Python virtual environment alone is not a security boundary.
+
+```bash
+export NANODISCOVER_CIRCLE_PACKING_CONFIG=qwen3_8b_4xH100
+export NANODISCOVER_CIRCLE_PACKING_N=26
+export NANODISCOVER_EVAL_PYTHON="$PWD/.venv-eval-cp26/bin/python"
+export NANODISCOVER_LOG_ROOT="$PWD/logs/cp26-smoke"
+export NANODISCOVER_METHOD=past
+export NANODISCOVER_PAST_POLICY_SELECTOR=exact_max_ema_progress_v1
+export NANODISCOVER_PAST_EXPLOIT_PROBABILITY=0.7
+export NANODISCOVER_PAST_EMA_ETA=0.95
+export NANODISCOVER_PAST_HISTORICAL_RULE=ema_argmax
+export NANODISCOVER_PAST_SELECTOR_SEED=0
+bash tasks/circle_packing/launchers/single_node/run_smoke.sh
+```
+
+This smoke configuration uses one update, one parent, and two candidates. It checks the pipeline, not the paper results. See [Ascend setup](NPU_SETUP.md) for the separate NPU runtime.
+
+### Paper-scale settings
+
+The paper uses 8 solution parents × 8 candidates per direct batch, 50 updates, and a 32,768-token context. Historical revisits add another 64 candidates. Configure 64 evaluation workers. Use `NANODISCOVER_METHOD=past` with the selector above, or `current_only` to continue training only from the latest policy.
+
+The [CP26](tasks/circle_packing/launchers/README.md), [AC1](tasks/ac1/launchers/README.md), and [Erdős](tasks/erdos/launchers/README.md) launchers load hardware presets. These presets are not the paper configurations. For example, the full CP26 four-H100 preset sets 8 × 64 candidates and 48 evaluator workers, and its shell exports override earlier settings. Use a separate preset with the intended batch and worker counts and inspect the effective configuration before launching. Default `run_all.sh` invocations do not establish a matched-budget comparison.
+
 ## Citation
 
 ```bibtex
@@ -49,4 +100,6 @@ The tests cover delayed parent-to-child updates, selection with negative progres
 }
 ```
 
-The [MIT license](LICENSE) covers the original PAST code and tests in this package.
+## Credits and terms
+
+PAST extends [nanodiscover](https://github.com/cheongalc/nanodiscover), included with its author's permission, and builds on TTT-Discover and Ray. The [MIT license](LICENSE) covers original PAST contributions. Third-party components retain their applicable terms and attribution; see [third-party notices](THIRD_PARTY_NOTICES.md).
