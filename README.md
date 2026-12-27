@@ -1,4 +1,6 @@
-# PAST · Policy-Archive Search at Test Time
+# PAST · Legacy snapshot
+
+> **Looking for the current version?** Use the [PAST repository](https://github.com/cnfjlhj/PAST) and [project page](https://cnfjlhj.github.io/PAST/) for the latest code, author affiliations, and citation. This repository preserves an earlier version.
 
 **Reusing Trainable States, Not Just Solutions: Policy-Archive Search at Test Time for Automated Discovery** · ICLR 2027
 
