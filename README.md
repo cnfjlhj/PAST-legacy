@@ -1,6 +1,8 @@
 # PAST · Legacy snapshot
 
-> **Looking for the current version?** Use the [PAST repository](https://github.com/cnfjlhj/PAST) and [project page](https://cnfjlhj.github.io/PAST/) for the latest code, author affiliations, and citation. This repository preserves an earlier version.
+> **For new experiments or citations, use [PAST](https://github.com/cnfjlhj/PAST).** The [current project page](https://cnfjlhj.github.io/PAST/) includes the interactive comparisons and video.
+>
+> This snapshot is useful if an older run points here. It includes PAST and Current-only. The [current implementation](https://github.com/cnfjlhj/PAST#method) also includes the UG-TTT comparison path.
 
 **Reusing Trainable States, Not Just Solutions: Policy-Archive Search at Test Time for Automated Discovery** · ICLR 2027
 
@@ -10,7 +12,9 @@ Haijian Lu · Yuanhao Zeng · Kai Wu · Wei Wang (corresponding author) · Jing 
 
 PAST lets a search resume learning from an earlier model while keeping the solutions discovered since that model was saved. ProgressEMA chooses a training parent using both the best reward a policy has achieved and the improvement observed when a child is evaluated.
 
-This repository contains the Policy Archive, the ProgressEMA selector, and the discovery training pipeline: model generation and training, solution archives, task evaluators, and launchers for CP26, AC1, and Erdős. The experiments build on [nanodiscover](https://github.com/cheongalc/nanodiscover) and [TTT-Discover](https://github.com/test-time-training/discover). The Policy Archive stores checkpoint references; model weights and experiment checkpoints are not included.
+The archive records paths to checkpoints. To resume an old run you will need the original weights and checkpoints. You can still run the [selector example](#try-the-selector) with just Python.
+
+The training pipeline covers CP26, AC1, and Erdős. It builds on [nanodiscover](https://github.com/cheongalc/nanodiscover) and [TTT-Discover](https://github.com/test-time-training/discover).
 
 ## Try the selector
 
